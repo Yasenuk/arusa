@@ -6,6 +6,7 @@ const router = Router();
 
 import { adminMiddleware } from '../middlewares/admin';
 import { authMiddleware } from '../middlewares/auth';
+import { timed } from "../middlewares/serverTiming";
 
 router.post("/admin/products", authMiddleware, adminMiddleware, async (req, res) => {
   try {
@@ -25,7 +26,7 @@ router.post("/admin/products", authMiddleware, adminMiddleware, async (req, res)
         return res.status(400).json({ error: "Потрібен хоча б один файл зображення" });
     }
 
-    const product = await createProduct(title, description, article, category_id, product_variants);
+    const product = await timed(res, 'db', async () => await createProduct(title, description, article, category_id, product_variants));
 
     for (const v of product.product_variants ?? []) {
       indexProductVariant(v.id).catch(console.error);
@@ -62,7 +63,7 @@ router.get("/products", async (req, res) => {
       }
 
       const allVariants = String(req.query.all) === "true";
-      const products = await getProductsByIds(ids, allVariants);
+      const products = await timed(res, 'db', async () => await getProductsByIds(ids, allVariants));
       return res.json(products);
     }
 
