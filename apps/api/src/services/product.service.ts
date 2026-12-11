@@ -1,4 +1,5 @@
 import { prisma } from '../db/prisma';
+import { timed } from '../middlewares/serverTiming';
 
 // Типи для фільтрів
 export interface ProductFilters {
@@ -170,15 +171,17 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Product
   const total = await prisma.product_variants.count({ where: variantWhere });
   const skip = (page - 1) * limit;
 
-  const variants = await prisma.product_variants.findMany({
-    where: variantWhere,
-    orderBy,
-    skip,
-    take: limit,
-    include: {
-      products: { include: { categories: true } },
-      product_images: { orderBy: { position: 'asc' } },
-    },
+  const variants = await timed(res, 'db', async () => {
+    return await prisma.product_variants.findMany({
+      where: variantWhere,
+      orderBy,
+      skip,
+      take: limit,
+      include: {
+        products: { include: { categories: true } },
+        product_images: { orderBy: { position: 'asc' } },
+      },
+    });
   });
 
   return {

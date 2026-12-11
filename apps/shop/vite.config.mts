@@ -11,8 +11,12 @@ export default defineConfig(() => ({
     host: 'localhost',
     open: true,
     proxy: {
-      '/api': 'http://localhost:3333'
-    }
+      '/api': {
+        target: 'http://localhost:3333',
+        changeOrigin: true,
+        xfwd: true,
+      },
+    },
   },
   preview: {
     port: 5000,

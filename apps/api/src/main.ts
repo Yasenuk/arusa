@@ -25,8 +25,12 @@ import payment from "./routes/payments";
 import guestRoutes from "./routes/guest";
 
 import adminRoutes from "./routes/admin";
+import { serverTiming } from './middlewares/serverTiming';
 
 const app = express();
+
+app.disable('x-powered-by');
+app.use(serverTiming);
 
 app.use(morgan("combined"));
 app.use(cookieParser());
@@ -56,6 +60,15 @@ app.use("/api", payment);
 app.use("/api", guestRoutes);
 
 app.use("/api", adminRoutes);
+
+app.get('/api/debug/net', (req, res) => {
+  res.json({
+    ip: req.ip,
+    protocol: req.protocol,
+    xff: req.get('x-forwarded-for'),
+    xfp: req.get('x-forwarded-proto'),
+  });
+});
 
 const port = process.env.PORT || 3333;
 const server = app.listen(port, () => {
