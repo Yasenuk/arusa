@@ -8,8 +8,12 @@ const globalForPrisma = global as unknown as {
 export const prisma =
   globalForPrisma.prisma ??
   new PrismaClient({
-    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
-    log: ["query", "error", "warn"]
+    adapter: new PrismaPg({
+      connectionString: process.env.NODE_ENV === 'production'
+        ? process.env.DATABASE_URL
+        : process.env.DATABASE_URL_LOCAL
+    }),
+    log: process.env.NODE_ENV === 'production' ? ['error', 'warn'] : ['query', 'error', 'warn'],
   });
 
 if (process.env.NODE_ENV !== "production") {

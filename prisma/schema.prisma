@@ -34,6 +34,8 @@ model categories {
   categories       categories?  @relation("categoriesTocategories", fields: [parent_id], references: [id], onUpdate: NoAction)
   other_categories categories[] @relation("categoriesTocategories")
   products         products[]
+
+  @@index([parent_id], map: "idx_categories_parent")
 }
 
 model deliveries {
@@ -117,6 +119,8 @@ model product_images {
   image_url        String
   position         Int?             @default(0)
   product_variants product_variants @relation(fields: [variant_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([variant_id], map: "idx_product_images_variant")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -135,6 +139,8 @@ model product_variants {
   order_items    order_items[]
   product_images product_images[]
   products       products         @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  
+  @@index([product_id], map: "idx_product_variants_product")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
