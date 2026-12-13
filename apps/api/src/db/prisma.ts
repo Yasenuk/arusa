@@ -11,7 +11,8 @@ export const prisma =
     adapter: new PrismaPg({
       connectionString: process.env.NODE_ENV === 'production'
         ? process.env.DATABASE_URL
-        : process.env.DATABASE_URL_LOCAL
+        : process.env.DATABASE_URL_LOCAL,
+      idleTimeoutMillis: 30_000
     }),
     log: process.env.NODE_ENV === 'production' ? ['error', 'warn'] : ['query', 'error', 'warn'],
   });
