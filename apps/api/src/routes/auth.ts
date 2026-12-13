@@ -4,6 +4,7 @@ import { Router } from "express";
 const router = Router();
 
 router.post("/auth/refresh", (req, res) => {
+	res.set('Cache-Control', 'no-store');
   const refreshToken = req.cookies?.refreshToken;
 
   if (!refreshToken) {

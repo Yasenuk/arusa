@@ -11,6 +11,7 @@ const COOKIE_OPTIONS = {
 };
 
 router.post("/auth/register", async (req, res) => {
+	res.set('Cache-Control', 'no-store');
   try {
     const { first_name, last_name, middle_name, email, password, password_confirm } = req.body;
     const { accessToken, refreshToken, user } = await registerUser(first_name, last_name, middle_name, email, password, password_confirm);

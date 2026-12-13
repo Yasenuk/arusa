@@ -5,6 +5,7 @@ import { authMiddleware } from "../middlewares/auth";
 const router = Router();
 
 router.get("/cart", authMiddleware, async (req, res) => {
+	res.set('Cache-Control', 'no-store');
 	try {
 		if (!req.user) {
 			return res.status(401).json({ error: "Не авторизовано" });
@@ -22,6 +23,7 @@ router.get("/cart", authMiddleware, async (req, res) => {
 });
 
 router.post('/cart/add', authMiddleware, async (req, res) => {
+	res.set('Cache-Control', 'no-store');
 	try {
 		const user_id = Number(req?.user?.id);
 		const { product_variant_id, quantity } = req.body;
@@ -36,6 +38,7 @@ router.post('/cart/add', authMiddleware, async (req, res) => {
 });
 
 router.patch('/cart/items/:variantId', authMiddleware, async (req, res) => {
+	res.set('Cache-Control', 'no-store');
 	try {
 		const user_id = Number(req?.user?.id);
 		const product_variant_id = Number(req.params.variantId);
@@ -59,6 +62,7 @@ router.patch('/cart/items/:variantId', authMiddleware, async (req, res) => {
 });
 
 router.delete('/cart/items/:variantId', authMiddleware, async (req, res) => {
+	res.set('Cache-Control', 'no-store');
 	try {
 		const user_id = Number(req?.user?.id);
 		const product_variant_id = Number(req.params.variantId);
