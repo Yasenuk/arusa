@@ -4,21 +4,21 @@ import { Router } from "express";
 const router = Router();
 
 router.post("/auth/refresh", (req, res) => {
-	res.set('Cache-Control', 'no-store');
   const refreshToken = req.cookies?.refreshToken;
-
+  
   if (!refreshToken) {
     return res.status(401).json({ error: "No refresh token" });
   }
 
   try {
     const user = verifyRefreshToken(refreshToken);
-
+    
     const newAccessToken = createAccessToken({
       id: user.id,
       role: user.role
     });
-
+    
+    res.set('Cache-Control', 'no-store');
     return res.json({ accessToken: newAccessToken });
   } catch {
     return res.status(401).json({ error: "Невірний оновлювальний токен" });
