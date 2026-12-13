@@ -10,6 +10,7 @@ const ALLOWED_NP_METHODS: Record<string, string[]> = {
 };
 
 router.post('/novaposhta', async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const { modelName, calledMethod, methodProperties } = req.body;
 

@@ -5,6 +5,7 @@ import { authMiddleware } from '../middlewares/auth';
 const router = Router();
 
 router.get('/orders', authMiddleware, async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     if (!req.user) return res.status(401).json({ error: 'Не авторизовано' });
 
@@ -17,6 +18,7 @@ router.get('/orders', authMiddleware, async (req, res) => {
 });
 
 router.get('/orders/:id', authMiddleware, async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     if (!req.user) return res.status(401).json({ error: 'Не авторизовано' });
 
@@ -32,6 +34,7 @@ router.get('/orders/:id', authMiddleware, async (req, res) => {
 });
 
 router.post('/orders', authMiddleware, async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     if (!req.user) return res.status(401).json({ error: 'Не авторизовано' });
 

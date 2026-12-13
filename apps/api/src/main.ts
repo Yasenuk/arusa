@@ -25,7 +25,10 @@ import payment from "./routes/payments";
 import guestRoutes from "./routes/guest";
 
 import adminRoutes from "./routes/admin";
+
 import { serverTiming } from './middlewares/serverTiming';
+
+import { noStore } from './middlewares/noStore';
 
 const app = express();
 
@@ -36,6 +39,8 @@ app.use(serverTiming);
 
 app.use(morgan("combined"));
 app.use(cookieParser());
+
+app.use('/api', noStore);
 
 app.use('/api/payments/stripe/callback', express.raw({ type: 'application/json' }));
 app.use(express.json());

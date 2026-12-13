@@ -4,6 +4,7 @@ import { getAllArticles, getArticles } from "../services/article.service";
 const router = Router();
 
 router.get("/articles", async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const article = await getAllArticles();
     res.json(article);
@@ -14,6 +15,7 @@ router.get("/articles", async (req, res) => {
 });
 
 router.get("/articles/:id", async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const { id } = req.params;
     const article = await getArticles({ id: Number(id) });

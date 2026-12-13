@@ -6,6 +6,7 @@ import { adminMiddleware } from "../middlewares/admin";
 const router = Router();
 
 router.post("/admin/categories", authMiddleware, adminMiddleware, async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const { name, parent_id } = req.body;
 
@@ -23,6 +24,7 @@ router.post("/admin/categories", authMiddleware, adminMiddleware, async (req, re
 });
 
 router.get("/categories", async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const categories = await getCategories();
     res.json(categories);

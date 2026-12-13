@@ -9,6 +9,7 @@ import { authMiddleware } from '../middlewares/auth';
 import { timed } from "../middlewares/serverTiming";
 
 router.post("/admin/products", authMiddleware, adminMiddleware, async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const { title, description, article, category_id, product_variants } = req.body;
 
@@ -40,6 +41,7 @@ router.post("/admin/products", authMiddleware, adminMiddleware, async (req, res)
 });
 
 router.get("/products/suggest", async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     const q = String(req.query.q ?? '').trim();
     if (q.length < 2) return res.json([]);
@@ -51,6 +53,7 @@ router.get("/products/suggest", async (req, res) => {
 });
 
 router.get("/products", async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, must-revalidate');
   try {
     if (req.query.ids) {
       const ids = String(req.query.ids)

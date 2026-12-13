@@ -336,7 +336,6 @@ router.delete('/admin/users/:id', async (req, res) => {
 });
 
 router.patch('/admin/users/:id/role', async (req, res) => {
-	res.set('Cache-Control', 'no-store');
   try {
     const { role } = req.body;
     if (!['user', 'admin'].includes(role)) return res.status(400).json({ error: 'Невірна роль' });
