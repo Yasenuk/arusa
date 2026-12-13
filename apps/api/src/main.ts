@@ -29,6 +29,8 @@ import { serverTiming } from './middlewares/serverTiming';
 
 const app = express();
 
+app.set('trust proxy', 4);
+
 app.disable('x-powered-by');
 app.use(serverTiming);
 
